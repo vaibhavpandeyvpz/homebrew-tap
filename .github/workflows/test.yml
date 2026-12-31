@@ -1,0 +1,26 @@
+name: Test Hooman cask
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the checked-out cask and verify its version
+        run: |
+          brew tap vaibhavpandeyvpz/tap "$GITHUB_WORKSPACE"
+          brew install --cask vaibhavpandeyvpz/tap/hooman
+          expected=$(brew info --cask --json=v2 vaibhavpandeyvpz/tap/hooman | jq -r '.casks[0].version')
+          actual=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/Hooman.app/Contents/Info.plist)
+          test "$actual" = "$expected"
+          brew uninstall --cask vaibhavpandeyvpz/tap/hooman
