@@ -1,4 +1,4 @@
-name: Test Hooman cask
+name: Test casks
 on:
   push:
     branches: [main]
@@ -12,15 +12,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-26-intel]
+        include:
+          - { os: macos-26, cask: hooman, app: Hooman }
+          - { os: macos-26-intel, cask: hooman, app: Hooman }
+          - { os: macos-26, cask: apk-studio, app: "APK Studio" }
     runs-on: ${{ matrix.os }}
+    env:
+      CASK: vaibhavpandeyvpz/tap/${{ matrix.cask }}
+      APP: ${{ matrix.app }}
     steps:
       - uses: actions/checkout@v4
       - name: Install the checked-out cask and verify its version
         run: |
           brew tap vaibhavpandeyvpz/tap "$GITHUB_WORKSPACE"
-          brew install --cask vaibhavpandeyvpz/tap/hooman
-          expected=$(brew info --cask --json=v2 vaibhavpandeyvpz/tap/hooman | jq -r '.casks[0].version')
-          actual=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/Hooman.app/Contents/Info.plist)
+          brew install --cask "$CASK"
+          expected=$(brew info --cask --json=v2 "$CASK" | jq -r '.casks[0].version')
+          actual=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "/Applications/$APP.app/Contents/Info.plist")
           test "$actual" = "$expected"
-          brew uninstall --cask vaibhavpandeyvpz/tap/hooman
+          if [[ "$APP" = "APK Studio" ]]; then
+            apkstudio --cli --help
+          fi
+          brew uninstall --cask "$CASK"

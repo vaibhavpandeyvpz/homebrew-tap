@@ -1,6 +1,10 @@
-# Hooman for Homebrew
+# Homebrew tap
 
-Install [Hooman Desktop](https://vaibhavpandey.com/hooman/) on an Apple silicon or Intel Mac.
+Install either desktop app directly from its official GitHub release. Homebrew verifies each download against its SHA-256 checksum.
+
+## Hooman
+
+[Hooman Desktop](https://vaibhavpandey.com/hooman/) runs on Apple silicon and Intel Macs.
 
 ```sh
 brew install --cask vaibhavpandeyvpz/tap/hooman
@@ -8,15 +12,24 @@ brew install --cask vaibhavpandeyvpz/tap/hooman
 
 Open Hooman from Applications and [choose a model](https://vaibhavpandey.com/hooman/getting-started/). Desktop includes its own runtime. Local models work without an API key.
 
-## Update or uninstall
+## APK Studio
+
+[APK Studio](https://vaibhavpandey.com/apkstudio/) requires Apple silicon. The cask installs the IDE and links the bundled executable for terminal use.
 
 ```sh
-brew update
-brew upgrade --cask hooman
+brew install --cask vaibhavpandeyvpz/tap/apk-studio
+apkstudio --cli --help
 ```
 
-To remove the app, run `brew uninstall --cask hooman`. This keeps your shared Hooman profile and project sessions.
+Open APK Studio from Applications and [configure the Android tools](https://vaibhavpandey.com/apkstudio/install.html).
 
-## Releases
+## Maintenance
 
-The cask uses the official [GitHub release](https://github.com/vaibhavpandeyvpz/hooman/releases) for each architecture and verifies its SHA-256 checksum. To report an installation problem, [open an issue](https://github.com/vaibhavpandeyvpz/homebrew-tap/issues).
+Run `brew update` before upgrading. Use the cask name for the app you installed.
+
+| App | Upgrade | Uninstall |
+| --- | --- | --- |
+| Hooman | `brew upgrade --cask hooman` | `brew uninstall --cask hooman` |
+| APK Studio | `brew upgrade --cask apk-studio` | `brew uninstall --cask apk-studio` |
+
+Uninstalling keeps your settings. To report an installation problem, [open an issue](https://github.com/vaibhavpandeyvpz/homebrew-tap/issues).
