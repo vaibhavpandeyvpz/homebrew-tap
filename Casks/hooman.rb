@@ -1,9 +1,9 @@
 cask "hooman" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.79.0"
-  sha256 arm:   "cdb27babb813d99e596fc96c0a0a43c6478fd5aaa5452f4d43c5a81973ac5dac",
-         intel: "19b4a4ae0ad2d3ccceb0607364ad6c15ce5c7444401606549a012c025c743e66"
+  version "1.80.0"
+  sha256 arm:   "7aefc8f78a30fb875c6f65400ec419ab27b2f3e5017dbc1bd55b6f1be860c03c",
+         intel: "95e33ea1aae6739acfe9d864f05d761d2688087f9d5fbcaec6e2d59a8e1eee23"
 
   url "https://github.com/vaibhavpandeyvpz/hooman/releases/download/v#{version}/hoomanjs-desktop-#{version}-darwin-#{arch}.dmg",
       verified: "github.com/vaibhavpandeyvpz/hooman/"
